@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:
+  # MinIO 对象存储
+  minio:
+    image: minio/minio:latest
+    container_name: nebula-minio
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: admin
+      MINIO_ROOT_PASSWORD: password123
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # PostgreSQL 数据库
+  postgres:
+    image: postgres:15
+    container_name: nebula-database
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: nebula
+      POSTGRES_USER: nebula
+      POSTGRES_PASSWORD: nebula123
+    volumes:
+      - database-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nebula"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis 缓存
+  redis:
+    image: redis:7-alpine
+    container_name: nebula-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # Nebula 服务（可选，也可以直接用 go run 运行）
+  # nebula:
+  #   build:
+  #     context: ../..
+  #     Dockerfile: Dockerfile
+  #   container_name: nebula-server
+  #   ports:
+  #     - "8080:8080"
+  #     - "50051:50051"
+  #   environment:
+  #     MINIO_ACCESS_KEY: admin
+  #     MINIO_SECRET_KEY: password123
+  #     DB_PASSWORD: nebula123
+  #   volumes:
+  #     - ../../theme:/etc/nebula
+  #   depends_on:
+  #     - minio
+  #     - database
+  #     - redis
+
+volumes:
+  minio-data:
+  postgres-data:

@@ -1,0 +1,51 @@
+# Nebula 配置文件
+
+server:
+  http_port: 8080
+  grpc_port: 50052
+
+minio:
+  endpoint: "minio.nebula-system.svc.cluster.local:9000"
+  access_key_id: "${MINIO_ACCESS_KEY}"
+  secret_access_key: "${MINIO_SECRET_KEY}"
+  bucket: "usd-files"
+  use_ssl: false
+  region: "us-east-1"
+
+database:
+  host: "database.nebula-system.svc.cluster.local"
+  port: "${DB_PORT}"
+  database: "postgres"
+  user: "${DB_USER}"
+  password: "${DB_PASSWORD}"
+  ssl_mode: "disable"
+  max_open_conns: 25
+  max_idle_conns: 5
+  conn_max_lifetime: 300s
+
+redis:
+  address: "redis.nebula-system.svc.cluster.local:6379"
+  password: "${REDIS_PASSWORD}"
+  db: 0
+
+sync:
+  center_id: "center-a"
+  workers: 4
+  peers:
+    - id: "center-b"
+      endpoint: "nebula-b.example.com:50051"
+      enabled: true
+
+collab:
+  max_sessions: 1000
+  session_timeout: 3600s
+  lock_ttl: 30s
+
+jwt:
+  secret: "${JWT_SECRET}"  # JWT 签名密钥（与 Nexus 共享，必须保密）
+  issuer: "nexus"           # JWT 签发者（与 Nexus 一致）
+  audience: "nebula"        # JWT 受众
+
+logging:
+  level: "info"
+  format: "json"

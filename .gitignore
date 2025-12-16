@@ -1,0 +1,285 @@
+# ============================================
+# Node.js / pnpm workspace
+# ============================================
+node_modules/
+.pnp
+.pnp.js
+.pnpm-store/
+
+# Package manager lockfiles (只保留 pnpm-lock.yaml)
+package-lock.json
+yarn.lock
+
+# ============================================
+# Scala / SBT (nexus)
+# ============================================
+# SBT specific
+**/target/
+target/
+project/target/
+project/project/target/
+
+# Scala specific
+*.class
+*.log
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# SBT plugins
+project/boot/
+project/plugins/project/
+
+# Scala IDE specific
+.scala_dependencies
+.worksheet
+.idea/
+.bsp/
+.metals/
+.bloop/
+metals.sbt
+
+# Ensime
+.ensime
+.ensime_cache/
+
+# ============================================
+# Go (nebula)
+# ============================================
+# Binaries
+nebula/bin/
+**/*.exe
+**/*.exe~
+**/*.dll
+**/*.so
+**/*.dylib
+
+# Test binary
+*.test
+
+# Output of the go coverage tool
+*.out
+
+# Go workspace file
+go.work
+go.work.sum
+
+# Vendor
+vendor/
+
+# ============================================
+# Python (neuro)
+# ============================================
+# Byte-compiled / optimized
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.pytest_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# ============================================
+# Frontend / Next.js
+# ============================================
+.next/
+.nuxt/
+out/
+
+# ============================================
+# Environment & Secrets
+# ============================================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
+!.env.example
+
+# ============================================
+# IDE / Editor
+# ============================================
+# VSCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# IntelliJ IDEA
+*.iml
+*.ipr
+*.iws
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# Vim
+*.swp
+*.swo
+*~
+.vim/
+
+# Emacs
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+
+# ============================================
+# Operating System
+# ============================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+.directory
+.Trash-*
+
+# ============================================
+# Build & Compilation outputs
+# ============================================
+*.o
+*.a
+*.dylib
+*.dll
+*.exe
+
+# ============================================
+# Logs & Databases
+# ============================================
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# ============================================
+# Testing & Coverage
+# ============================================
+coverage/
+.nyc_output/
+test-results/
+*.lcov
+
+# ============================================
+# AI
+# ============================================
+.serena
+.claude
+CLAUDE.md
+
+# ============================================
+# Temporary files
+# ============================================
+*.tmp
+*.temp
+.cache/
+.temp/
+tmp/
+
+# ============================================
+# Docker
+# ============================================
+*.pid
+*.seed
+*.pid.lock
+
+# ============================================
+# Kubernetes
+# ============================================
+*.kubeconfig
+
+# ============================================
+# Monitoring & Observability
+# ============================================
+# Prometheus
+data/
+
+# Grafana
+grafana/data/
+
+# ============================================
+# Project specific
+# ============================================
+# Nebula
+packages/backend/nebula/db/
+
+# Isaac Sim related
+*.usd
+*.usda
+*.usdc
+
+# Generated files
+generated/
+*.generated.*
+
+# Backups
+*.bak
+*.backup
+*.old
